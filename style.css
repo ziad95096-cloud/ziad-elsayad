@@ -1,0 +1,246 @@
+/* المتغيرات */
+:root {
+  --paper: #fcfbf9;
+  --paper-2: #f4f2ee;
+  --ink: #131313;
+  --ink-2: #6a6a6a;
+  --line: #e2ded6;
+  --line-2: #cfc9be;
+  --accent: #b3261e;
+
+  --wrap: 960px;
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --mono: "IBM Plex Mono", "Courier New", monospace;
+}
+
+/* أساسيات */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.35; font-weight: 700; text-wrap: balance; }
+p { margin: 0 0 1rem; }
+a { color: inherit; text-decoration: none; }
+ul, ol, dl, dd { margin: 0; padding: 0; }
+li { list-style: none; }
+.num { font-variant-numeric: tabular-nums; }
+
+.wrap {
+  width: 100%; max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 5vw, 2.5rem);
+}
+
+.skip {
+  position: absolute; inset-inline-start: -9999px;
+  background: var(--ink); color: var(--paper);
+  padding: .6rem 1rem; z-index: 100;
+}
+.skip:focus { inset-inline-start: 1rem; top: 1rem; }
+
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 3px; }
+
+/* الشريط العلوي */
+.top { border-bottom: 1px solid var(--line); }
+.top__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; min-height: 68px;
+}
+.top__mark {
+  margin: 0; display: flex; align-items: baseline; gap: .6rem;
+  font-weight: 600; font-size: .98rem;
+}
+.top__latin {
+  font-family: var(--mono); font-size: .68rem; font-weight: 400;
+  color: var(--ink-2);
+  letter-spacing: .08em;
+}
+.top__nav { display: flex; gap: 1.2rem; font-size: .9rem; color: var(--ink-2); }
+.top__nav a { border-bottom: 1px solid transparent; padding-bottom: 2px; }
+.top__nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* التعريف */
+.intro { padding-block: clamp(2.2rem, 7vw, 4.5rem) clamp(1.5rem, 4vw, 2.5rem); }
+
+.intro__kicker {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .82rem; color: var(--ink-2);
+  margin: 0 0 1.2rem;
+}
+.dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(179, 38, 30, .12);
+}
+
+.intro__title {
+  font-size: clamp(1.85rem, 6vw, 3.3rem);
+  line-height: 1.28;
+  margin-bottom: clamp(1.4rem, 4vw, 2.2rem);
+}
+
+.intro__cols {
+  display: grid; grid-template-columns: 1.05fr .95fr;
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+  padding-top: clamp(1.2rem, 3vw, 1.8rem);
+  border-top: 1px solid var(--line);
+}
+.intro__lead { font-size: 1rem; color: #3a3a3a; margin: 0; }
+
+.meta { display: grid; gap: .6rem; }
+.meta > div {
+  display: grid; grid-template-columns: 5.5rem 1fr;
+  gap: .8rem;
+  font-size: .87rem;
+  padding-bottom: .55rem;
+  border-bottom: 1px solid var(--line);
+}
+.meta > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.meta dt { color: var(--ink-2); }
+.meta dd { margin: 0; }
+
+/* عناوين الأقسام */
+.sec-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 1.5rem; flex-wrap: wrap;
+  padding-bottom: .9rem;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: .2rem;
+}
+.sec-head h2 { font-size: clamp(1.15rem, 2.6vw, 1.4rem); }
+.sec-head p { margin: 0; font-size: .86rem; color: var(--ink-2); }
+
+/* الأعمال */
+.works { padding-block: clamp(2rem, 5vw, 3.5rem); }
+
+.work-list { border-top: 0; }
+.work a {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr 4rem 1.4rem;
+  align-items: start;
+  gap: 1.2rem;
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--line);
+  transition: background-color .18s ease, padding-inline .18s ease;
+}
+.work a:hover {
+  background: var(--paper-2);
+  padding-inline: .8rem;
+}
+.work__num {
+  font-family: var(--mono); font-size: .8rem; color: var(--ink-2);
+  padding-top: .35rem;
+}
+.work__body { display: block; }
+.work__title {
+  display: block; font-size: 1.12rem; font-weight: 600;
+  margin-bottom: .25rem;
+}
+.work a:hover .work__title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.work__desc {
+  display: block; font-size: .89rem; color: #4a4a4a;
+  max-width: 52ch; line-height: 1.75;
+}
+.work__tags {
+  display: block; margin-top: .5rem;
+  font-family: var(--mono); font-size: .7rem; color: var(--ink-2);
+}
+.work__year { font-family: var(--mono); font-size: .8rem; color: var(--ink-2); padding-top: .35rem; }
+.work__arrow { font-size: 1rem; color: var(--ink-2); transition: transform .18s ease; }
+.work a:hover .work__arrow { transform: translate(-2px, -2px); color: var(--accent); }
+
+/* طريقة الشغل */
+.approach { padding-block: clamp(2rem, 5vw, 3.5rem); }
+.rules {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  margin-top: 1.5rem;
+}
+.rules li { border-top: 2px solid var(--line-2); padding-top: .9rem; }
+.rules h3 { font-size: .98rem; margin-bottom: .35rem; }
+.rules p { font-size: .87rem; color: #4a4a4a; margin: 0; }
+
+/* المهارات */
+.skills { padding-block: clamp(2rem, 5vw, 3.5rem); }
+.skills__grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+.skills__title { font-size: .95rem; margin-bottom: .8rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chips li {
+  font-size: .82rem;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  padding: .25rem .6rem;
+  color: #3a3a3a;
+}
+.skills__note { font-size: .87rem; color: #4a4a4a; margin: 0; max-width: 40ch; }
+
+/* تواصل */
+.contact { padding-block: clamp(2.5rem, 6vw, 4rem); }
+.contact__title { font-size: clamp(1.4rem, 4vw, 2rem); margin-bottom: .5rem; }
+.contact__lead { color: var(--ink-2); font-size: .95rem; margin-bottom: 1.4rem; }
+.contact__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .65rem 1.15rem;
+  font-size: .88rem; font-weight: 500;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  transition: background-color .18s ease, color .18s ease;
+}
+.btn--solid { background: var(--ink); color: var(--paper); }
+.btn--solid:hover { background: var(--accent); border-color: var(--accent); }
+.btn--line { background: transparent; color: var(--ink); }
+.btn--line:hover { background: var(--ink); color: var(--paper); }
+
+/* الفوتر */
+.foot { border-top: 1px solid var(--line); }
+.foot__inner {
+  display: flex; justify-content: space-between; gap: .6rem 1.5rem;
+  flex-wrap: wrap;
+  padding-block: 1.4rem;
+  font-family: var(--mono); font-size: .74rem; color: var(--ink-2);
+}
+.foot__inner p { margin: 0; }
+
+/* الموبايل */
+@media (max-width: 780px) {
+  .intro__cols { grid-template-columns: 1fr; }
+  .rules { grid-template-columns: 1fr; gap: 1.2rem; }
+  .skills__grid { grid-template-columns: 1fr; }
+  .work a {
+    grid-template-columns: 1fr auto;
+    gap: .3rem .8rem;
+  }
+  .work__num { display: none; }
+  .work__year { padding-top: 0; }
+  .work__arrow { display: none; }
+}
+
+@media (max-width: 560px) {
+  .top__nav { gap: .85rem; font-size: .84rem; }
+  .top__latin { display: none; }
+  .meta > div { grid-template-columns: 4.8rem 1fr; font-size: .83rem; }
+  .contact__actions .btn { flex: 1 1 100%; }
+}
+
+/* تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
