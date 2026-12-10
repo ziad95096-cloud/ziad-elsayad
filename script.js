@@ -6,7 +6,7 @@ var SETTINGS = {
 
   // لينكات الأعمال اللي بتفتح من قسم "أعمال مختارة"
   works: {
-    takyif: "https://takyif-center-landing.pages.dev/",
+    takyif: "https://takyif-landing.pages.dev/",
     cafe: "https://cafe-1952-smouha.pages.dev/",
     self: "https://ziad-elsayad.pages.dev/"
   }
